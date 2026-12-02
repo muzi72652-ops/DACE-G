@@ -1,0 +1,26 @@
+﻿source,variable,record_count,site_count,start_bjt,end_bjt,missing_pct,qc_error_pct
+flux,flux_wind_direction,96,1,2022-07-02 00:00:00,2022-07-03 23:30:00,0.0,0.0
+flux,flux_wind_speed,96,1,2022-07-02 00:00:00,2022-07-03 23:30:00,0.0,0.0
+flux,friction_velocity,96,1,2022-07-02 00:00:00,2022-07-03 23:30:00,0.0,0.0
+flux,latent_heat_flux,96,1,2022-07-02 00:00:00,2022-07-03 23:30:00,0.0,0.0
+flux,relative_humidity,96,1,2022-07-02 00:00:00,2022-07-03 23:30:00,0.0,0.0
+flux,sensible_heat_flux,96,1,2022-07-02 00:00:00,2022-07-03 23:30:00,0.0,0.0
+flux,station_pressure,96,1,2022-07-02 00:00:00,2022-07-03 23:30:00,0.0,0.0
+flux,temperature,96,1,2022-07-02 00:00:00,2022-07-03 23:30:00,0.0,0.0
+microwave,absolute_humidity_profile,225711,1,2022-07-02 00:00:29,2022-07-03 23:53:42,0.0,0.0
+microwave,rain_flag,4843,1,2022-07-02 00:00:29,2022-07-03 23:53:42,0.0,0.0
+microwave,relative_humidity_profile,225711,1,2022-07-02 00:00:29,2022-07-03 23:53:42,0.0,0.0
+microwave,temperature_profile,224688,1,2022-07-02 00:00:29,2022-07-03 23:53:42,0.0,0.0
+obs_disaster,precipitation,9209,8,2022-07-02 00:00:00,2022-07-03 23:54:00,0.0,0.3
+obs_disaster,relative_humidity,9209,8,2022-07-02 00:00:00,2022-07-03 23:54:00,0.0,0.0
+obs_disaster,station_pressure,9209,8,2022-07-02 00:00:00,2022-07-03 23:54:00,0.0,0.0
+obs_disaster,temperature,9209,8,2022-07-02 00:00:00,2022-07-03 23:54:00,0.0,0.0
+obs_disaster,wind_speed_10min_avg,9209,8,2022-07-02 00:00:00,2022-07-03 23:54:00,0.0,0.0
+wind_profiler,vertical_velocity,54972,2,2022-07-02 00:00:00,2022-07-03 23:54:00,20.0,0.0
+wind_profiler,wind_direction,54972,2,2022-07-02 00:00:00,2022-07-03 23:54:00,20.0,0.0
+wind_profiler,wind_speed,54972,2,2022-07-02 00:00:00,2022-07-03 23:54:00,20.0,0.0
+wrf_les,relative_humidity,3840,8,2022-07-02 00:00:00,2022-07-03 23:54:00,0.0,0.0
+wrf_les,specific_humidity,3840,8,2022-07-02 00:00:00,2022-07-03 23:54:00,0.0,0.0
+wrf_les,station_pressure,3840,8,2022-07-02 00:00:00,2022-07-03 23:54:00,0.0,0.0
+wrf_les,temperature,3840,8,2022-07-02 00:00:00,2022-07-03 23:54:00,0.0,0.0
+wrf_les,wind_speed_10min_avg,3840,8,2022-07-02 00:00:00,2022-07-03 23:54:00,0.0,0.0

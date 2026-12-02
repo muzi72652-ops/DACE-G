@@ -1,0 +1,61 @@
+feature,category,available_new_grid,available_new_station,available_new_time,selected_for_paper,reason
+lat,grid_coordinate,True,True,True,True,Grid horizontal coordinate available at any grid cell and time step
+lon,grid_coordinate,True,True,True,True,Grid horizontal coordinate available at any grid cell and time step
+land_use_index,static_surface,True,True,True,True,Static land-use or vegetation fraction available at any grid cell
+vegetation_fraction,static_surface,True,True,True,True,Static land-use or vegetation fraction available at any grid cell
+aspect_degree,static_terrain,True,True,True,True,Static grid terrain attribute (elevation/slope/aspect/relief) available at any grid cell
+local_elevation_anomaly_m,static_terrain,True,True,True,True,Static grid terrain attribute (elevation/slope/aspect/relief) available at any grid cell
+slope_degree,static_terrain,True,True,True,True,Static grid terrain attribute (elevation/slope/aspect/relief) available at any grid cell
+terrain_height,static_terrain,True,True,True,True,Static grid terrain attribute (elevation/slope/aspect/relief) available at any grid cell
+terrain_relief_m,static_terrain,True,True,True,True,Static grid terrain attribute (elevation/slope/aspect/relief) available at any grid cell
+wrf_les_relative_humidity,wrf_grid,True,True,True,True,Co-simulated WRF-LES near-surface state at the target grid cell and time step
+wrf_les_station_pressure,wrf_grid,True,True,True,True,Co-simulated WRF-LES near-surface state at the target grid cell and time step
+wrf_les_temperature,wrf_grid,True,True,True,True,Co-simulated WRF-LES near-surface state at the target grid cell and time step
+wrf_les_wind_speed_10min_avg,wrf_grid,True,True,True,True,Co-simulated WRF-LES near-surface state at the target grid cell and time step
+latent_heat_flux,dynamic_bl_wrf,False,False,False,False,Derived WRF boundary-layer diagnostic excluded from default statistical predictors to prevent station-level deduplication mismatch
+pblh,dynamic_bl_wrf,False,False,False,False,Derived WRF boundary-layer diagnostic excluded from default statistical predictors to prevent station-level deduplication mismatch
+sensible_heat_flux,dynamic_bl_wrf,False,False,False,False,Derived WRF boundary-layer diagnostic excluded from default statistical predictors to prevent station-level deduplication mismatch
+wind_shear_0_1000m,dynamic_bl_wrf,False,False,False,False,Derived WRF boundary-layer diagnostic excluded from default statistical predictors to prevent station-level deduplication mismatch
+wind_shear_0_100m,dynamic_bl_wrf,False,False,False,False,Derived WRF boundary-layer diagnostic excluded from default statistical predictors to prevent station-level deduplication mismatch
+wind_shear_0_300m,dynamic_bl_wrf,False,False,False,False,Derived WRF boundary-layer diagnostic excluded from default statistical predictors to prevent station-level deduplication mismatch
+wind_speed_0m,dynamic_bl_wrf,False,False,False,False,Derived WRF boundary-layer diagnostic excluded from default statistical predictors to prevent station-level deduplication mismatch
+wind_speed_1000m,dynamic_bl_wrf,False,False,False,False,Derived WRF boundary-layer diagnostic excluded from default statistical predictors to prevent station-level deduplication mismatch
+wind_speed_100m,dynamic_bl_wrf,False,False,False,False,Derived WRF boundary-layer diagnostic excluded from default statistical predictors to prevent station-level deduplication mismatch
+wind_speed_300m,dynamic_bl_wrf,False,False,False,False,Derived WRF boundary-layer diagnostic excluded from default statistical predictors to prevent station-level deduplication mismatch
+south_north,grid_identity,False,False,False,False,Grid or time index identifier (south_north / west_east / time_index); encodes location/time identity
+time_index,grid_identity,False,False,False,False,Grid or time index identifier (south_north / west_east / time_index); encodes location/time identity
+west_east,grid_identity,False,False,False,False,Grid or time index identifier (south_north / west_east / time_index); encodes location/time identity
+wrf_les_specific_humidity,physics_context,False,False,False,False,Thermodynamic state reserved solely for the explicit physics-consistency ablation loss
+qc_weight,qc,False,False,False,False,Observation quality-control weight or flag; unavailable at ungauged grid cells
+flux_flux_wind_direction,single_station_instrument,False,False,False,False,Single-site specialized instrument (flux tower / microwave radiometer / wind profiler); unavailable network-wide
+flux_flux_wind_speed,single_station_instrument,False,False,False,False,Single-site specialized instrument (flux tower / microwave radiometer / wind profiler); unavailable network-wide
+flux_friction_velocity,single_station_instrument,False,False,False,False,Single-site specialized instrument (flux tower / microwave radiometer / wind profiler); unavailable network-wide
+flux_latent_heat_flux,single_station_instrument,False,False,False,False,Single-site specialized instrument (flux tower / microwave radiometer / wind profiler); unavailable network-wide
+flux_relative_humidity,single_station_instrument,False,False,False,False,Single-site specialized instrument (flux tower / microwave radiometer / wind profiler); unavailable network-wide
+flux_sensible_heat_flux,single_station_instrument,False,False,False,False,Single-site specialized instrument (flux tower / microwave radiometer / wind profiler); unavailable network-wide
+flux_station_pressure,single_station_instrument,False,False,False,False,Single-site specialized instrument (flux tower / microwave radiometer / wind profiler); unavailable network-wide
+flux_temperature,single_station_instrument,False,False,False,False,Single-site specialized instrument (flux tower / microwave radiometer / wind profiler); unavailable network-wide
+microwave_rain_flag,single_station_instrument,False,False,False,False,Single-site specialized instrument (flux tower / microwave radiometer / wind profiler); unavailable network-wide
+elev,station_elevation,False,False,True,False,Measured station elevation; unavailable at ungauged grid cells (replaced by static DEM terrain_height)
+grid_lat,station_grid_pairing,False,False,False,False,Station-to-grid pairing artifact (matching distance or station-minus-grid elevation); undefined or zero on grids
+grid_lon,station_grid_pairing,False,False,False,False,Station-to-grid pairing artifact (matching distance or station-minus-grid elevation); undefined or zero on grids
+grid_match_distance_km,station_grid_pairing,False,False,False,False,Station-to-grid pairing artifact (matching distance or station-minus-grid elevation); undefined or zero on grids
+station_lat,station_grid_pairing,False,False,False,False,Station-to-grid pairing artifact (matching distance or station-minus-grid elevation); undefined or zero on grids
+station_lon,station_grid_pairing,False,False,False,False,Station-to-grid pairing artifact (matching distance or station-minus-grid elevation); undefined or zero on grids
+station_minus_grid_elev_m,station_grid_pairing,False,False,False,False,Station-to-grid pairing artifact (matching distance or station-minus-grid elevation); undefined or zero on grids
+obs_disaster_precipitation,station_observation,False,False,True,False,Contemporaneous station observation; unavailable at ungauged grid cells or held-out stations (leakage)
+obs_disaster_relative_humidity,station_observation,False,False,True,False,Contemporaneous station observation; unavailable at ungauged grid cells or held-out stations (leakage)
+obs_disaster_station_pressure,station_observation,False,False,True,False,Contemporaneous station observation; unavailable at ungauged grid cells or held-out stations (leakage)
+obs_disaster_temperature,station_observation,False,False,True,False,Contemporaneous station observation; unavailable at ungauged grid cells or held-out stations (leakage)
+obs_disaster_wind_speed_10min_avg,station_observation,False,False,True,False,Contemporaneous station observation; unavailable at ungauged grid cells or held-out stations (leakage)
+friction_velocity,unknown,False,False,False,False,Undeclared column conservatively excluded under the strict available-input allowlist
+grid_lat_boundary,unknown,False,False,False,False,Undeclared column conservatively excluded under the strict available-input allowlist
+grid_lon_boundary,unknown,False,False,False,False,Undeclared column conservatively excluded under the strict available-input allowlist
+moisture_flux,unknown,False,False,False,False,Undeclared column conservatively excluded under the strict available-input allowlist
+south_north_boundary,unknown,False,False,False,False,Undeclared column conservatively excluded under the strict available-input allowlist
+station_elev,unknown,False,False,False,False,Undeclared column conservatively excluded under the strict available-input allowlist
+station_elev_boundary,unknown,False,False,False,False,Undeclared column conservatively excluded under the strict available-input allowlist
+station_lat_boundary,unknown,False,False,False,False,Undeclared column conservatively excluded under the strict available-input allowlist
+station_lon_boundary,unknown,False,False,False,False,Undeclared column conservatively excluded under the strict available-input allowlist
+vertical_velocity_0_1000m_mean,unknown,False,False,False,False,Undeclared column conservatively excluded under the strict available-input allowlist
+west_east_boundary,unknown,False,False,False,False,Undeclared column conservatively excluded under the strict available-input allowlist
