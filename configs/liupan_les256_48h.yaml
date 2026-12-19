@@ -1,0 +1,144 @@
+# Primary configuration for DACE-G near-surface meteorological data fusion
+# over the Liupan Mountains (two consecutive 48 h WRF-LES windows, 8 stations).
+#
+# Note: Raw station observations and WRF-LES NetCDF fields are subject to
+# institutional data-access restrictions; configure local paths below before
+# running the end-to-end raw-data workflow.
+
+project:
+  name: liupan_high_resolution_meteorological_fusion
+  canonical_timezone: Asia/Shanghai
+  output_dir: outputs
+
+time_range:
+  start_bjt: "2022-07-02 00:00:00"
+  end_bjt: "2022-07-03 23:54:00"
+
+fusion:
+  target_variables:
+    - temperature
+    - relative_humidity
+    - station_pressure
+    - wind_speed_10min_avg
+  default_model: auto
+  snap_minutes: 6
+  train_sites_from_role: true
+
+ablation:
+  enabled: false
+  model_types:
+    - mean
+
+cross_validation:
+  enabled: true
+  model_types:
+    - random_forest
+    - mean
+    - passthrough
+  n_boot: 1000
+  measure_selection_optimism: true
+
+gating:
+  enabled: true
+  delta: 0.0
+  alpha: 0.05
+  method: BY
+  n_boot: 1000
+  random_state: 42
+  station_margin_fraction: 0.0
+  station_confidence: 0.95
+  require_station_noninferiority: true
+
+robustness:
+  enabled: true
+  phases:
+    - {name: day, start_hour: 8, end_hour: 20}
+    - {name: night, start_hour: 20, end_hour: 8}
+  min_phase_samples: 50
+  block_sizes:
+  n_boot: 500
+
+stability:
+  enabled: true
+  model_types:
+    - random_forest
+    - mean
+    - passthrough
+  time_blocks: 4
+  max_leave_one_sites:
+
+devices:
+  enabled: true
+  max_files_per_source: 3
+  wind_profiler_max_files:
+  microwave_enabled: true
+  microwave_max_files: 8
+  sonic_max_files: 3
+  flux_max_files: 3
+
+field:
+  enabled: true
+  max_output_times: 4
+  output_surface: true
+  output_3d_0_3km: true
+  agl_levels_m: [0, 100, 250, 500, 1000, 1500, 2000, 3000]
+  spatial_adjustment:
+    method: idw
+    radius_km: 30
+    min_neighbors: 2
+    matching_window_minutes: 4
+  figures:
+    map_times_bjt: auto
+    variables:
+      - temperature
+      - relative_humidity
+      - station_pressure
+      - wind_speed_10min_avg
+
+boundary_layer:
+  max_output_times: 4
+
+vertical_validation:
+  enabled: true
+  levels_m: [100, 250, 500, 750, 1000, 1500, 2000, 2500, 3000]
+
+sources:
+  obs_disaster:
+    path: data/obs/surface_aws
+    timezone: Asia/Shanghai
+    file_pattern: "**/*.xls*"
+  wind_profiler:
+    path: data/obs/wind_profiler
+    timezone: Asia/Shanghai
+    product: ROBS
+    file_pattern: "**/WNDOBS/ROBS/*.TXT"
+    sites:
+      site_53914: "53914"
+      site_dawan: dawan_site
+  microwave:
+    path: data/obs/microwave_radiometer
+    timezone: Asia/Shanghai
+    file_pattern: "**/*.ASC"
+    sites:
+      site_53914: "53914"
+    products: [CMP.TPC, HPC]
+  flux:
+    path: data/obs/flux_tower
+    timezone: Asia/Shanghai
+    file_pattern: "**/*.dat"
+  sonic:
+    path: data/obs/sonic_anemometer
+    timezone: Asia/Shanghai
+    file_pattern: "**/*.dat"
+    sites:
+      site_53910: "53910"
+      site_Y3227: "Y3227"
+      site_Y3228: "Y3228"
+      site_gradient: liupanshan_gradient
+  wrf_les:
+    path: data/wrf_les_256
+    timezone: UTC
+    file_pattern: "wrfout_d05_*"
+    grid_spacing_m: 100
+    grid_shape: [255, 255]
+    output_interval_minutes: 6
